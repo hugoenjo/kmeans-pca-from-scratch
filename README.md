@@ -5,6 +5,8 @@
 
 Unsupervised learning **from scratch in NumPy**: principal component analysis through the SVD, k-means with k-means++ initialization, and the metrics to judge clusters without labels (silhouette) and with them (adjusted Rand index). Everything is checked against scikit-learn and against the mathematical definitions, then used on handwritten digits and on a photo.
 
+> **En resumen:** PCA (con la SVD) y k-means con inicialización k-means++, escritos en NumPy y comparados con scikit-learn. La varianza explicada de PCA coincide con scikit-learn hasta 1e-16, y 21 de los 64 componentes conservan el 90 % de la varianza de los dígitos manuscritos. K-means consigue prácticamente la misma inercia que scikit-learn (4553 frente a 4552). **20 tests** en GitHub Actions.
+
 ## Results
 
 Dataset: scikit-learn's handwritten *digits* (1,797 images, 8×8 pixels = 64 features). **The labels are never used for fitting**, only to judge the clusters afterwards.
@@ -148,6 +150,10 @@ kmeans-pca-from-scratch/
 │   └── figures/
 └── requirements.txt
 ```
+
+## Qué aprendí
+
+Que un algoritmo no supervisado encuentra lo que hay en los datos, no lo que yo espero: k-means junta la mayoría de los 9 con los 3 y parte los 1 en dos grupos, porque busca grupos compactos de píxeles y no "los 10 dígitos". También comprobé que k-means++ apenas cambia nada en los dígitos, pero reduce la inercia un tercio cuando los grupos están bien separados, así que si una mejora sirve o no depende del problema. Y que comparar cada resultado con scikit-learn y con la definición matemática (por ejemplo, los autovalores de la covarianza) es la forma más rápida de encontrar errores.
 
 ## Limitations and next steps
 
